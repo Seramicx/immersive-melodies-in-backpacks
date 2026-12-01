@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.RecordItem;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.network.PacketDistributor;
@@ -127,6 +128,15 @@ public final class ServerDiscTracker {
         pool.remove(Integer.valueOf(current));
         if (pool.isEmpty()) return null;
         return pool.get(pickRandom.nextInt(pool.size()));
+    }
+
+    @SubscribeEvent
+    public void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        for (Session s : new ArrayList<>(sessions.values())) {
+            Entity bearer = s.access.bearerEntity();
+            if (bearer != null && bearer.getId() == player.getId()) start(player, s.access, s.discSlot);
+        }
     }
 
     @SubscribeEvent

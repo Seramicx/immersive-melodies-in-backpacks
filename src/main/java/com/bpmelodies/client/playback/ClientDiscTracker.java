@@ -17,6 +17,7 @@ public final class ClientDiscTracker {
     }
 
     public void start(BackpackDiscStartMsg msg) {
+        ClientPlaybackTracker.syncLevel();
         stop(msg.storageUuid());
         BackpackDiscSound sound = new BackpackDiscSound(msg.soundId(), msg.sourceEntityId(), msg.sourceBlockPos());
         sounds.put(msg.storageUuid(), sound);
