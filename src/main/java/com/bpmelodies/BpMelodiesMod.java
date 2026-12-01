@@ -7,6 +7,7 @@ import com.bpmelodies.common.playback.ServerPlaybackTracker;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import org.apache.logging.log4j.LogManager;
@@ -36,6 +37,10 @@ public final class BpMelodiesMod implements ModInitializer {
         });
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
                 RequestMelodyListMsg.sendLibraryTo(handler.player));
+        ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((player, origin, destination) -> {
+            ServerPlaybackTracker.onPlayerChangedLevel(player, destination);
+            ServerDiscTracker.getInstance().onPlayerChangedLevel(player);
+        });
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
                 ServerPlaybackTracker.stopSessionsFor(handler.player.getId()));
 

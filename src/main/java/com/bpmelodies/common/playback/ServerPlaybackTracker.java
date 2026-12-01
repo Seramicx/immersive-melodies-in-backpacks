@@ -192,6 +192,17 @@ public final class ServerPlaybackTracker {
         if (toStop != null) for (UUID u : toStop) stop(u);
     }
 
+    // the client drops its sessions when its level changes, so carried music has to be re-sent after a dimension change
+    public static void onPlayerChangedLevel(ServerPlayer player, ServerLevel level) {
+        for (Session s : new ArrayList<>(SESSIONS.values())) {
+            if (s.entityId != player.getId()) continue;
+            sendStopToListeners(s, s.storageUuid);
+            s.level = level;
+            s.blockPos = player.blockPosition();
+            broadcastStart(s);
+        }
+    }
+
     public static void onLevelTick(ServerLevel level) {
         long now = level.getGameTime();
         List<Session> snapshot = new ArrayList<>(SESSIONS.values());

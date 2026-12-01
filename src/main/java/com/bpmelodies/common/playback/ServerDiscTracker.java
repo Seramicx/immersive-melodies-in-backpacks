@@ -128,6 +128,13 @@ public final class ServerDiscTracker {
         return pool.get(pickRandom.nextInt(pool.size()));
     }
 
+    public void onPlayerChangedLevel(ServerPlayer player) {
+        for (Session s : new ArrayList<>(sessions.values())) {
+            Entity bearer = s.access.bearerEntity();
+            if (bearer != null && bearer.getId() == player.getId()) start(player, s.access, s.discSlot);
+        }
+    }
+
     public void onLevelTick(ServerLevel level) {
         long now = level.getGameTime();
         for (Session s : new ArrayList<>(sessions.values())) {
