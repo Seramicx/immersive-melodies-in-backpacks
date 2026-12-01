@@ -21,6 +21,7 @@ public final class ClientPlaybackTracker {
     private ClientPlaybackTracker() {}
 
     public static void start(BackpackPlayStartMsg msg) {
+        syncLevel();
         BackpackPlaybackSession existing = SESSIONS.get(msg.storageUuid());
         if (existing != null) existing.cancelActive();
         SESSIONS.put(msg.storageUuid(), new BackpackPlaybackSession(
@@ -49,13 +50,19 @@ public final class ClientPlaybackTracker {
         ClientDiscTracker.getInstance().clearAll();
     }
 
-    @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Post event) {
+    // a start can arrive in the same frame as the level swap, before tick() would have cleared the old level
+    public static void syncLevel() {
         ClientLevel level = Minecraft.getInstance().level;
         if (level != lastLevel.get()) {
             clearAll();
             lastLevel = new WeakReference<>(level);
         }
+    }
+
+    @SubscribeEvent
+    public static void onClientTick(ClientTickEvent.Post event) {
+        syncLevel();
+        ClientLevel level = Minecraft.getInstance().level;
         if (level == null || Minecraft.getInstance().isPaused()) return;
         long now = level.getGameTime();
         Iterator<Map.Entry<UUID, BackpackPlaybackSession>> it = SESSIONS.entrySet().iterator();

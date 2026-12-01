@@ -92,7 +92,9 @@ public class BackpackPlaybackSession {
                     lastNoteIndex.put(t, i);
                     break;
                 }
-                if (audible) {
+                // a session started mid-song (dimension change, late join) would otherwise play every past note at once
+                boolean over = elapsedMs - n.getTime() > Math.max(n.getLength(), 250);
+                if (audible && !over) {
                     try {
                         CancelableSoundInstance si = resolvedInstrument.playNote(source, n, elapsedMs);
                         if (si != null) activeNotes.add(si);
