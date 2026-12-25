@@ -15,15 +15,6 @@ Forge 1.20.1, NeoForge 1.21.1, Fabric 1.20.1, Fabric 1.21.1.
 
 Fabric uses Salandora's [Sophisticated Backpacks port](https://modrinth.com/mod/sophisticated-backpacks-(unoffical-fabric-port)).
 
-## Loaders
-
-| Loader | Minecraft | Mod version |
-|---|---|---|
-| Forge | 1.20.1 | 1.2.3 |
-| NeoForge | 1.21.1 | 1.2.3 |
-| Fabric | 1.20.1 | 1.2.3 |
-| Fabric | 1.21.1 | 1.2.3 |
-
 ## Requires
 
 - Immersive Melodies 0.5.0+ on 1.20.1, 0.6.0+ on 1.21.1
